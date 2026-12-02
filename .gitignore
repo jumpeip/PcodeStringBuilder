@@ -1,0 +1,9 @@
+build/
+dist/
+lib/*.jar
+.gradle/
+bin/
+test/*.exe
+test/*.obj
+test/*.pdb
+test/ghidra_proj/
