@@ -1,7 +1,7 @@
 // Builds the PcodeStringBuilder Ghidra extension.
 //
-//   gradle                                  (uses GHIDRA_INSTALL_DIR env var, else the default below)
-//   gradle -PGHIDRA_INSTALL_DIR=D:/ghidra_12.2_PUBLIC
+//   gradle                                  (uses the GHIDRA_INSTALL_DIR env var)
+//   gradle -PGHIDRA_INSTALL_DIR=<path to ghidra_12.2_PUBLIC>
 //
 // Output: dist/ghidra_12.2_PUBLIC_<date>_PcodeStringBuilder.zip
 // Install: Ghidra -> File -> Install Extensions -> "+" -> pick the zip, restart Ghidra.
@@ -16,7 +16,7 @@ else if (project.hasProperty("GHIDRA_INSTALL_DIR")) {
 	ghidraInstallDir = project.getProperty("GHIDRA_INSTALL_DIR")
 }
 else {
-	ghidraInstallDir = "D:/ghidra_12.2_PUBLIC"
+	ghidraInstallDir = "<path to ghidra install>"
 }
 
 task distributeExtension {
