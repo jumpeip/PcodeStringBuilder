@@ -45,8 +45,8 @@ Details:
 ## Build
 
 ```powershell
-cd D:\stringbuilder
-$env:GHIDRA_INSTALL_DIR = 'D:\ghidra_12.2_PUBLIC'   # build.gradle defaults to this path anyway
+cd PcodeStringBuilder
+$env:GHIDRA_INSTALL_DIR = '<path to ghidra_12.2_PUBLIC>'   # or: gradle -PGHIDRA_INSTALL_DIR=<path>
 gradle
 ```
 Output: `dist\ghidra_12.2_PUBLIC_<date>_PcodeStringBuilder.zip` (requires JDK 25, Gradle >= 9.1).
@@ -71,8 +71,8 @@ Run auto-analysis first. The plugin relies on references and function boundaries
 The script `ghidra_scripts/PcodeStringBuilderScript.java` ships with the extension:
 
 ```powershell
-analyzeHeadless.bat D:\proj Proj -import sample.exe -postScript PcodeStringBuilderScript.java preview:true
-analyzeHeadless.bat D:\proj Proj -process sample.exe -noanalysis -postScript PcodeStringBuilderScript.java replace:true min:3
+analyzeHeadless.bat <projectDir> <projectName> -import sample.exe -postScript PcodeStringBuilderScript.java preview:true
+analyzeHeadless.bat <projectDir> <projectName> -process sample.exe -noanalysis -postScript PcodeStringBuilderScript.java replace:true min:3
 ```
 Use `key:value` arguments, because `cmd.exe` splits on `=`. Keys: `min`, `max`, `utf8`, `nul`,
 `loads`, `ignoreReadOnly`, `replace`, `timeout`, `preview`.
